@@ -85,7 +85,7 @@ DEFAULT_RULES: Sequence[Rule] = (
         rule_id="PG001",
         title="Hardcoded OpenAI-style API key",
         severity=Severity.HIGH,
-        pattern=re.compile(r"\bsk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{20,}\b"),
+        pattern=re.compile(r"\bsk-(?!ant-)(?:proj-|svcacct-)?[A-Za-z0-9_-]{20,}\b"),
         remediation="Move the key to an environment variable (e.g., OPENAI_API_KEY) and load it at runtime.",
     ),
     Rule(
@@ -128,6 +128,27 @@ DEFAULT_RULES: Sequence[Rule] = (
         severity=Severity.LOW,
         pattern=re.compile(r"chat\.completions\.create\((?![^)]*max_tokens)[^)]*\)", re.DOTALL),
         remediation="Set max_tokens or max_completion_tokens to prevent runaway token spend.",
+    ),
+    Rule(
+        rule_id="PG007",
+        title="Hardcoded Anthropic API key",
+        severity=Severity.HIGH,
+        pattern=re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}\b"),
+        remediation="Store Anthropic keys in ANTHROPIC_API_KEY and never commit them to git.",
+    ),
+    Rule(
+        rule_id="PG008",
+        title="Hardcoded Slack bot or user token",
+        severity=Severity.HIGH,
+        pattern=re.compile(r"\bxox[bpa]-[A-Za-z0-9-]{16,}\b"),
+        remediation="Revoke the Slack token and inject it via environment secrets.",
+    ),
+    Rule(
+        rule_id="PG009",
+        title="Embedded PEM private key header",
+        severity=Severity.HIGH,
+        pattern=re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+        remediation="Remove private key material from the repository and use a secrets manager.",
     ),
 )
 

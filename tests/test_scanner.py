@@ -53,6 +53,15 @@ class TestPromptGuardScanner(unittest.TestCase):
             )
             self.assertEqual(clean_exit, 0)
 
+    def test_detects_anthropic_slack_and_private_key(self) -> None:
+        ant_key = "sk-ant-" + ("Z9y8X7w6V5" * 3)
+        slack_tok = "xoxb-" + ("1234567890" * 2)
+        pem_hdr = "-----BEGIN " + "PRIVATE KEY-----"
+        sample = f"ANT={ant_key}\nSLACK={slack_tok}\n{pem_hdr}\n"
+        findings = scan_text(sample, file_path="secrets.txt")
+        rule_ids = {f.rule_id for f in findings}
+        self.assertEqual(rule_ids, {"PG007", "PG008", "PG009"})
+
 
 if __name__ == "__main__":
     unittest.main()
