@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptguard-lint"
+version = "0.1.0"
+description = "Static security and secret-leak linter for AI prompts, agent configs, and LLM workflows."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Breddy9797"}
+]
+keywords = ["ai", "security", "linter", "llm", "prompts", "secrets", "devsecops"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+promptguard = "promptguard_lint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
